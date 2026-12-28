@@ -1,0 +1,266 @@
+/*
+  AttendanceTable.css
+  Responsive office table styling for daily attendance and history records.
+*/
+
+.attendance-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.attendance-table thead {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.attendance-table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.attendance-table th.attendance-table__actions-col {
+  text-align: right;
+}
+
+.attendance-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.attendance-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.attendance-table tbody tr:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.attendance-table td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+}
+
+/* Employee Cell */
+.att-employee {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.att-employee__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.att-employee__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.att-employee__name {
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.att-employee__dept {
+  font-size: 0.77rem;
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.att-id-badge {
+  display: inline-block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 0.2rem 0.52rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.att-text {
+  font-size: 0.87rem;
+  color: var(--color-text-muted);
+}
+
+.att-nowrap {
+  white-space: nowrap;
+}
+
+.att-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.att-hours {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Status Badges */
+.att-status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.att-badge {
+  display: inline-block;
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.att-badge--present {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #bbf7d0;
+}
+
+.att-badge--late {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: #fde68a;
+}
+
+.att-badge--absent {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: #fecaca;
+}
+
+.att-badge--unmarked {
+  background-color: #f8fafc;
+  color: var(--color-text-light);
+  border-color: #cbd5e1;
+}
+
+.att-note {
+  font-size: 0.74rem;
+  color: var(--color-text-light);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Quick Mark & Edit Buttons */
+.att-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.att-quick-btn {
+  height: 32px;
+  padding: 0 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.att-quick-btn--present:hover,
+.att-quick-btn--present.is-active {
+  background-color: var(--color-success-bg);
+  border-color: #86efac;
+  color: var(--color-success);
+}
+
+.att-quick-btn--absent:hover,
+.att-quick-btn--absent.is-active {
+  background-color: var(--color-danger-bg);
+  border-color: #fca5a5;
+  color: var(--color-danger);
+}
+
+.att-edit-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.att-edit-btn:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-border);
+}
+
+/* Empty State */
+.attendance-empty {
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.attendance-empty__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.attendance-empty__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.attendance-empty__text {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  max-width: 360px;
+  margin-bottom: 0.5rem;
+}

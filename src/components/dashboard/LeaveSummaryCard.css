@@ -1,0 +1,139 @@
+/*
+  LeaveSummaryCard.css
+  Horizontal progress bar chart and leave type summary tiles.
+*/
+
+.leave-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.leave-summary__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.leave-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.leave-bar-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.87rem;
+}
+
+.leave-bar-row__label {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.leave-bar-row__value {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.leave-bar-row__pct {
+  font-weight: 500;
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+}
+
+.leave-bar__track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.leave-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.leave-bar__fill--amber {
+  background-color: var(--color-warning);
+}
+
+.leave-bar__fill--green {
+  background-color: var(--color-success);
+}
+
+.leave-bar__fill--red {
+  background-color: var(--color-danger);
+}
+
+.leave-summary__divider {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.leave-types-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.leave-types-header__title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+}
+
+.leave-types-header__meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.leave-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.leave-type-tile {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+}
+
+.leave-type-tile__name {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.leave-type-tile__count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.leave-type-tile__days {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 480px) {
+  .leave-types-grid {
+    grid-template-columns: 1fr;
+  }
+}

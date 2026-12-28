@@ -1,0 +1,109 @@
+/*
+  TaskFormModal.css
+  Clean two-column form styles for creating and editing tasks.
+*/
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.task-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.task-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.task-form__group--full {
+  grid-column: 1 / -1;
+}
+
+.task-form__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.task-form__required {
+  color: var(--color-danger);
+}
+
+.task-form__input,
+.task-form__textarea {
+  width: 100%;
+  padding: 0 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.task-form__input {
+  height: 40px;
+}
+
+.task-form__textarea {
+  padding: 0.65rem 0.8rem;
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.45;
+}
+
+.task-form__input:focus,
+.task-form__textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.task-form__input:disabled {
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+  cursor: not-allowed;
+}
+
+.task-form__input--error {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.task-form__input--error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.task-form__error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.task-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .task-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .task-form__actions .btn {
+    width: 100%;
+  }
+}

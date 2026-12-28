@@ -1,0 +1,54 @@
+/*
+  DashboardLayout.css
+  Controls the overall two-column dashboard frame (Sidebar + Main Area).
+*/
+
+.dashboard-layout {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.dashboard-layout__main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-layout__content {
+  flex: 1;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-layout__overlay {
+  display: none;
+}
+
+/* Mobile & Tablet: Main content takes full width */
+@media (max-width: 1024px) {
+  .dashboard-layout__main {
+    margin-left: 0;
+  }
+
+  .dashboard-layout__content {
+    padding: 1.25rem;
+  }
+
+  .dashboard-layout__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    z-index: var(--z-overlay);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout__content {
+    padding: 1rem;
+  }
+}

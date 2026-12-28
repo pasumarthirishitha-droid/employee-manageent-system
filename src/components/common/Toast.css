@@ -1,0 +1,58 @@
+/*
+  Toast.css
+  Styles for the feedback notification banner.
+*/
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-success-bg);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  color: #166534;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  animation: toastSlide 0.2s ease;
+}
+
+.toast__content {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toast__icon {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.toast__close {
+  border: none;
+  background: transparent;
+  color: #166534;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.toast__close:hover {
+  background-color: #dcfce7;
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

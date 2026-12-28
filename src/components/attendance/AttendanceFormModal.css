@@ -1,0 +1,111 @@
+/*
+  AttendanceFormModal.css
+  Layout for the attendance add/edit form inside the shared Modal.
+  Scoped class names keep this module independent of other pages.
+*/
+
+.attendance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.attendance-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.attendance-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.attendance-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.attendance-form__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.attendance-form__required {
+  color: var(--color-danger);
+}
+
+.attendance-form__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.attendance-form__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.attendance-form__input:disabled {
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+  cursor: not-allowed;
+}
+
+.attendance-form__input--error {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.attendance-form__error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.attendance-form__hint {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.attendance-form__note {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-text-muted);
+  font-size: 0.83rem;
+}
+
+.attendance-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .attendance-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .attendance-form__actions .btn {
+    width: 100%;
+  }
+}
